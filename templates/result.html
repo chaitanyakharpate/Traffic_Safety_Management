@@ -1,0 +1,108 @@
+{% extends "base.html" %}
+
+{% block title %}Detection Results - Smart Traffic Safety System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Detection Results</h1>
+    <p class="page-subtitle">Analysis for: <strong>{{ session.filename }}</strong></p>
+    <div class="badge-row">
+        <span class="badge badge-{{ session.file_type }}">{{ session.file_type|upper }}</span>
+        <span class="badge badge-density-{{ session.traffic_density|lower }}">{{ session.traffic_density }} Density</span>
+    </div>
+</section>
+
+<section class="results-grid">
+    <div class="result-card">
+        <h3>Original Media</h3>
+        <div class="media-container">
+            {% if session.file_type == 'video' %}
+            <video controls class="result-media">
+                <source src="{{ session.original_url }}" type="video/mp4">
+            </video>
+            {% else %}
+            <img src="{{ session.original_url }}" alt="Original image" class="result-media">
+            {% endif %}
+        </div>
+    </div>
+    <div class="result-card">
+        <h3>Processed Output</h3>
+        <div class="media-container">
+            {% if session.file_type == 'video' %}
+            <video controls class="result-media">
+                <source src="{{ session.result_url }}" type="video/mp4">
+            </video>
+            {% else %}
+            <img src="{{ session.result_url }}" alt="Processed image" class="result-media">
+            {% endif %}
+        </div>
+    </div>
+</section>
+
+<section class="metrics-section">
+    <h2 class="section-title">Detection Metrics</h2>
+    <div class="metrics-grid">
+        <div class="metric-card metric-primary">
+            <div class="metric-value">{{ vehicles.total_vehicles or 0 }}</div>
+            <div class="metric-label">Vehicle Count</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">{{ vehicles.cars or 0 }}</div>
+            <div class="metric-label">Cars</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">{{ vehicles.bikes or 0 }}</div>
+            <div class="metric-label">Bikes</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">{{ vehicles.buses or 0 }}</div>
+            <div class="metric-label">Bus</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">{{ vehicles.trucks or 0 }}</div>
+            <div class="metric-label">Truck</div>
+        </div>
+        <div class="metric-card metric-danger">
+            <div class="metric-value">{{ helmets.no_helmet_count or 0 }}</div>
+            <div class="metric-label">Helmet Violations</div>
+        </div>
+        <div class="metric-card metric-success">
+            <div class="metric-value">{{ helmets.compliance_rate or 100 }}%</div>
+            <div class="metric-label">Compliance Rate</div>
+        </div>
+        <div class="metric-card metric-warning">
+            <div class="metric-value">{{ session.traffic_density }}</div>
+            <div class="metric-label">Traffic Density</div>
+        </div>
+        <div class="metric-card">
+            <div class="metric-value">{{ session.avg_confidence|round(1) }}%</div>
+            <div class="metric-label">Detection Confidence</div>
+        </div>
+    </div>
+</section>
+
+<section class="output-section">
+    <h2 class="section-title">Analysis Summary</h2>
+    <div class="output-card">
+        <pre class="output-text">Vehicle Count: {{ vehicles.total_vehicles or 0 }}
+
+Cars: {{ vehicles.cars or 0 }}
+Bikes: {{ vehicles.bikes or 0 }}
+Bus: {{ vehicles.buses or 0 }}
+Truck: {{ vehicles.trucks or 0 }}
+
+Helmet Violations: {{ helmets.no_helmet_count or 0 }}
+Traffic Density: {{ session.traffic_density }}
+
+Recommendations:
+{% for rec in recommendations[:3] %}- {{ rec.measure }}
+{% endfor %}</pre>
+    </div>
+</section>
+
+<section class="action-section">
+    <a href="{{ url_for('analytics') }}" class="btn btn-primary">View Analytics</a>
+    <a href="{{ url_for('recommendations', session_id=session.id) }}" class="btn btn-accent">View Recommendations</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline">Upload New</a>
+</section>
+{% endblock %}

@@ -1,0 +1,81 @@
+{% extends "base.html" %}
+
+{% block title %}Analytics - Smart Traffic Safety System{% endblock %}
+
+{% block extra_head %}
+<script src="https://cdn.jsdelivr.net/npm/chart.js@4.4.1/dist/chart.umd.min.js"></script>
+{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>Traffic Analytics</h1>
+    <p class="page-subtitle">Interactive charts powered by Chart.js</p>
+</section>
+
+<section class="charts-section">
+    <div class="charts-grid">
+        <div class="chart-card">
+            <h3>Vehicle Distribution</h3>
+            <div class="chart-container">
+                <canvas id="vehicleChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card">
+            <h3>Helmet Compliance Rate</h3>
+            <div class="chart-container">
+                <canvas id="helmetChart"></canvas>
+            </div>
+        </div>
+        <div class="chart-card chart-wide">
+            <h3>Traffic Density Analysis</h3>
+            <div class="chart-container">
+                <canvas id="densityChart"></canvas>
+            </div>
+        </div>
+    </div>
+</section>
+
+<section class="recent-section">
+    <h2 class="section-title">Recent Analysis Sessions</h2>
+    <div class="table-responsive">
+        <table class="data-table">
+            <thead>
+                <tr>
+                    <th>ID</th>
+                    <th>Filename</th>
+                    <th>Vehicles</th>
+                    <th>Compliance</th>
+                    <th>Density</th>
+                    <th>Date</th>
+                    <th>Action</th>
+                </tr>
+            </thead>
+            <tbody>
+                {% for s in analytics.recent_sessions %}
+                <tr>
+                    <td>#{{ s.id }}</td>
+                    <td>{{ s.filename[:30] }}{% if s.filename|length > 30 %}...{% endif %}</td>
+                    <td>{{ s.total_vehicles or 0 }}</td>
+                    <td>{{ s.compliance_rate or 100 }}%</td>
+                    <td><span class="badge badge-density-{{ (s.traffic_density or 'low')|lower }}">{{ s.traffic_density or 'Low' }}</span></td>
+                    <td>{{ s.processed_at[:16] if s.processed_at else 'N/A' }}</td>
+                    <td><a href="{{ url_for('result', session_id=s.id) }}" class="btn-link">View</a></td>
+                </tr>
+                {% else %}
+                <tr>
+                    <td colspan="7" class="empty-row">No analysis sessions yet. Upload an image or video to get started.</td>
+                </tr>
+                {% endfor %}
+            </tbody>
+        </table>
+    </div>
+</section>
+
+<script id="analyticsData" type="application/json">
+{{ analytics | tojson }}
+</script>
+{% endblock %}
+
+{% block extra_scripts %}
+<script src="{{ url_for('static', filename='js/charts.js') }}"></script>
+{% endblock %}

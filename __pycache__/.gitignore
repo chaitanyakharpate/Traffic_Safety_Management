@@ -1,0 +1,106 @@
+# =========================
+# 🔐 Environment Variables
+# =========================
+.env
+.env.*
+*.env
+
+# =========================
+# 🐍 Python
+# =========================
+__pycache__/
+*.pyc
+*.pyo
+*.pyd
+*.pyc.*
+*.py,cover
+
+# Virtual environments
+venv/
+env/
+ENV/
+.venv/
+
+# =========================
+# 📦 Dependencies / Packages
+# =========================
+*.egg
+*.egg-info/
+dist/
+build/
+.eggs/
+
+# =========================
+# 📊 Logs & Runtime Files
+# =========================
+*.log
+logs/
+app.log
+
+# =========================
+# 🧠 AI / Model Files (IMPORTANT)
+# =========================
+*.pt
+*.pth
+*.h5
+*.onnx
+*.pb
+
+# =========================
+# 📁 Uploads / Media Files
+# =========================
+uploads/
+*.mp4
+*.avi
+*.mov
+*.jpg
+*.png
+
+# =========================
+# 🧪 Testing / Cache
+# =========================
+.pytest_cache/
+.coverage
+htmlcov/
+
+# =========================
+# 🧰 IDE / Editor Files
+# =========================
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# =========================
+# 💻 OS Files
+# =========================
+.DS_Store
+Thumbs.db
+
+# =========================
+# 🌐 Flask / FastAPI
+# =========================
+instance/
+.webassets-cache
+
+# =========================
+# 🔒 Secrets / Keys
+# =========================
+*.pem
+*.key
+*.crt
+secrets.json
+
+# =========================
+# 🧱 Node (if frontend used)
+# =========================
+node_modules/
+npm-debug.log*
+yarn-debug.log*
+yarn-error.log*
+
+# =========================
+# 📄 Misc
+# =========================
+*.sqlite3
+*.db

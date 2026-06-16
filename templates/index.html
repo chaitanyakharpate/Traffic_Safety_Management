@@ -1,0 +1,128 @@
+{% extends "base.html" %}
+
+{% block title %}Home - Smart Traffic Safety System{% endblock %}
+
+{% block content %}
+<section class="hero">
+    <div class="hero-content">
+        <h1>AI-Powered Traffic Monitoring &amp; Helmet Detection</h1>
+        <p class="hero-subtitle">
+            Upload traffic screenshots or videos to automatically detect vehicles,
+            helmet violations, traffic density, and receive AI safety recommendations.
+        </p>
+    </div>
+</section>
+
+<section class="stats-section">
+    <h2 class="section-title">Live Statistics</h2>
+    <div class="stats-grid">
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-primary">🚗</div>
+            <div class="stat-value" id="statVehicles">{{ stats.total_vehicles }}</div>
+            <div class="stat-label">Total Vehicles</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-danger">⛑️</div>
+            <div class="stat-value" id="statViolations">{{ stats.helmet_violations }}</div>
+            <div class="stat-label">Helmet Violations</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-accent">📊</div>
+            <div class="stat-value" id="statSessions">{{ stats.total_sessions }}</div>
+            <div class="stat-label">Analysis Sessions</div>
+        </div>
+        <div class="stat-card">
+            <div class="stat-icon stat-icon-warning">🚦</div>
+            <div class="stat-value" id="statDensity">{{ stats.dominant_density }}</div>
+            <div class="stat-label">Avg Traffic Density</div>
+        </div>
+    </div>
+</section>
+
+<section class="upload-section">
+    <h2 class="section-title">Upload for Analysis</h2>
+    <div class="upload-grid">
+        <div class="upload-card">
+            <div class="upload-icon">🖼️</div>
+            <h3>Upload Image</h3>
+            <p>JPG, JPEG, PNG formats supported</p>
+            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                <div class="drop-zone" data-type="image">
+                    <input type="file" name="file" accept=".jpg,.jpeg,.png" required id="imageInput">
+                    <label for="imageInput" class="drop-label">
+                        <span class="drop-text">Drag &amp; drop or click to browse</span>
+                        <span class="file-name" id="imageFileName"></span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-primary">
+                    <span>Analyze Image</span>
+                </button>
+            </form>
+        </div>
+
+        <div class="upload-card">
+            <div class="upload-icon">🎬</div>
+            <h3>Upload Video</h3>
+            <p>MP4, AVI, MOV formats supported</p>
+            <form action="{{ url_for('upload') }}" method="POST" enctype="multipart/form-data" class="upload-form">
+                <div class="drop-zone" data-type="video">
+                    <input type="file" name="file" accept=".mp4,.avi,.mov" required id="videoInput">
+                    <label for="videoInput" class="drop-label">
+                        <span class="drop-text">Drag &amp; drop or click to browse</span>
+                        <span class="file-name" id="videoFileName"></span>
+                    </label>
+                </div>
+                <button type="submit" class="btn btn-accent">
+                    <span>Analyze Video</span>
+                </button>
+            </form>
+        </div>
+    </div>
+</section>
+
+<section class="features-section">
+    <h2 class="section-title">System Features</h2>
+    <div class="features-grid">
+        <div class="feature-card">
+            <div class="feature-icon">🔍</div>
+            <h3>Vehicle Detection</h3>
+            <p>YOLOv8 detects cars, motorcycles, buses, and trucks with bounding boxes and confidence scores.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">⛑️</div>
+            <h3>Helmet Detection</h3>
+            <p>MobileNetV2 and ResNet50 classify riders as helmet compliant or violation with red highlight boxes.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">📈</div>
+            <h3>Traffic Analytics</h3>
+            <p>Interactive Chart.js dashboards for vehicle distribution, compliance rates, and density analysis.</p>
+        </div>
+        <div class="feature-card">
+            <div class="feature-icon">💡</div>
+            <h3>AI Recommendations</h3>
+            <p>Dynamic preventive safety measures generated based on detected violations and traffic conditions.</p>
+        </div>
+    </div>
+</section>
+
+<section class="pipeline-section">
+    <h2 class="section-title">Processing Pipeline</h2>
+    <div class="pipeline-flow">
+        <div class="pipeline-step">Input Media</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">YOLOv8 Detection</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Helmet Analysis</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">Traffic Density</div>
+        <div class="pipeline-arrow">→</div>
+        <div class="pipeline-step">AI Recommendations</div>
+    </div>
+</section>
+
+<div class="loading-overlay" id="loadingOverlay">
+    <div class="loading-spinner"></div>
+    <p>Analyzing traffic data... This may take a moment.</p>
+</div>
+{% endblock %}

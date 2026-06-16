@@ -1,0 +1,106 @@
+{% extends "base.html" %}
+
+{% block title %}Recommendations - Smart Traffic Safety System{% endblock %}
+
+{% block content %}
+<section class="page-header">
+    <h1>AI Safety Recommendations</h1>
+    <p class="page-subtitle">Preventive measures for session: <strong>{{ session.filename }}</strong></p>
+</section>
+
+<section class="problems-section">
+    <h2 class="section-title">Detected Problems</h2>
+    <div class="problems-grid">
+        {% for problem in problems %}
+        <div class="problem-card problem-{{ problem.severity }}">
+            <div class="problem-header">
+                <span class="problem-badge badge-{{ problem.severity }}">{{ problem.severity|upper }}</span>
+                <h3>{{ problem.title }}</h3>
+            </div>
+            <p>{{ problem.description }}</p>
+        </div>
+        {% endfor %}
+    </div>
+</section>
+
+<section class="recommendations-section">
+    <h2 class="section-title">AI Generated Preventive Measures</h2>
+
+    {% for problem, recs in recommendations|groupby('problem') %}
+    <div class="recommendation-group">
+        <h3 class="rec-problem-title">
+            <span class="rec-icon">💡</span>
+            {{ problem }}
+            <span class="priority-badge priority-{{ recs[0].priority }}">{{ recs[0].priority }}</span>
+        </h3>
+        <ul class="rec-list">
+            {% for rec in recs %}
+            <li>{{ rec.measure }}</li>
+            {% endfor %}
+        </ul>
+    </div>
+    {% else %}
+    <div class="empty-state">
+        <p>No recommendations generated for this session.</p>
+    </div>
+    {% endfor %}
+</section>
+
+<section class="safety-section">
+    <h2 class="section-title">Traffic Safety Suggestions</h2>
+    <div class="safety-grid">
+        <div class="safety-card">
+            <h4>🪖 Helmet Safety</h4>
+            <ul>
+                <li>Always wear ISI-certified helmets</li>
+                <li>Ensure proper helmet fit and strap fastening</li>
+                <li>Replace damaged helmets immediately</li>
+            </ul>
+        </div>
+        <div class="safety-card">
+            <h4>🚦 Traffic Management</h4>
+            <ul>
+                <li>Follow traffic signals and lane discipline</li>
+                <li>Maintain safe distance between vehicles</li>
+                <li>Avoid sudden lane changes in dense traffic</li>
+            </ul>
+        </div>
+        <div class="safety-card">
+            <h4>📱 Smart Monitoring</h4>
+            <ul>
+                <li>Deploy AI cameras at high-risk intersections</li>
+                <li>Use real-time analytics for signal optimization</li>
+                <li>Enable automated violation detection systems</li>
+            </ul>
+        </div>
+    </div>
+</section>
+
+<section class="session-summary">
+    <h2 class="section-title">Session Summary</h2>
+    <div class="summary-grid">
+        <div class="summary-item">
+            <span class="summary-label">Total Vehicles</span>
+            <span class="summary-value">{{ vehicles.total_vehicles or 0 }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Helmet Violations</span>
+            <span class="summary-value text-danger">{{ helmets.no_helmet_count or 0 }}</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Compliance Rate</span>
+            <span class="summary-value text-success">{{ helmets.compliance_rate or 100 }}%</span>
+        </div>
+        <div class="summary-item">
+            <span class="summary-label">Traffic Density</span>
+            <span class="summary-value">{{ session.traffic_density }}</span>
+        </div>
+    </div>
+</section>
+
+<section class="action-section">
+    <a href="{{ url_for('result', session_id=session.id) }}" class="btn btn-primary">Back to Results</a>
+    <a href="{{ url_for('analytics') }}" class="btn btn-accent">View Analytics</a>
+    <a href="{{ url_for('index') }}" class="btn btn-outline">Upload New</a>
+</section>
+{% endblock %}
